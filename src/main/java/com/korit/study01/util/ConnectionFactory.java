@@ -1,6 +1,6 @@
-package com.korit.util;
+package com.korit.study01.util;
 
-import com.korit.config.DBconfig;
+import com.korit.study01.config.DBconfig;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

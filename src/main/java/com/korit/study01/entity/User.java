@@ -1,4 +1,4 @@
-package com.korit.entity;
+package com.korit.study01.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
