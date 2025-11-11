@@ -80,9 +80,9 @@ public class UserDao {
             ps.setString(2, user.getPassword());
             ps.setString(3, user.getEmail());
 
-            int updateInt = ps.executeUpdate(); // 쿼리 실행 : 변경된 행의 갯수를 반환
+            // 쿼리 실행 : 변경된 행의 갯수를 반환
 
-            return updateInt;
+            return ps.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
             return 0;

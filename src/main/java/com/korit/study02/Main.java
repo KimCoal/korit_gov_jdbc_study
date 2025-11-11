@@ -33,7 +33,7 @@ public class Main {
                     System.out.println("[ username ]");
                     System.out.print(">>> ");
                     signUpReqDto.setUsername(scanner.nextLine());
-                    if (userService.isDuplicatedUsername(signUpReqDto.getUsername())) {
+                    if (!userService.isDuplicatedUsername(signUpReqDto.getUsername())) {
                         break;
                     }
                     System.out.println("이미 사용중인 username입니다.");
@@ -51,7 +51,7 @@ public class Main {
                     System.out.println("[ email ]");
                     System.out.print(">>> ");
                     signUpReqDto.setEmail(scanner.nextLine());
-                    if (userService.isDuplicatedEmail(signUpReqDto.getEmail())) {
+                    if (!userService.isDuplicatedEmail(signUpReqDto.getEmail())) {
                         break;
                     }
                     System.out.println("이미 사용중인 email입니다.");
