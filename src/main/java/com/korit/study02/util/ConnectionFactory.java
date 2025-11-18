@@ -10,4 +10,5 @@ public class ConnectionFactory {
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DBconfig.URL,DBconfig.USERNAME, DBconfig.PASSWORD);
     }
+
 }

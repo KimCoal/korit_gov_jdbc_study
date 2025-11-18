@@ -26,7 +26,7 @@ public class UserDao {
 
     // addUser(User user)
     public int addUser(User user) {
-        String sql = "insert into user_tb(user_id, user_name, password, age, create_dt) values (0, ?, ?, ?, now())";
+        String sql = "insert into user_tb(user_id, username, password, age, create_dt) values (0, ?, ?, ?, now())";
 
         try (Connection con = ConnectionFactory.getConnection();
              // Statement.RETURN_GENERATED_KEYS
@@ -57,29 +57,22 @@ public class UserDao {
 
     }
     // findByUsername(String username)
-    public User findByUsername (String username) {
-        String sql = "SELECT * FROM user_tb WHERE user_name = ?";
-
-        try (Connection con = ConnectionFactory.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql)) {
-
+    public User findByUsername(String username) {
+        String sql = "select user_id, username, password, age, create_dt from user_tb where username = ?";
+        try (
+                Connection con = ConnectionFactory.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)
+        ) {
             ps.setString(1, username);
 
-            // 조회 executeQuery
+            //조회 executeQuery()
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return toUser(rs);
-                } else {
-                    return null;
-                }
+                return rs.next() ? toUser(rs) : null;
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
         }
-
-
     }
     // getUserAllList()
     public List<User> getUserAllList() {
@@ -104,7 +97,7 @@ public class UserDao {
     // findByKeywordByUserName
 
     public List<User> findByKeywordByUserName (String username) {
-        String sql = "SELECT * FROM user_tb WHERE user_name LIKE ?";
+        String sql = "SELECT * FROM user_tb WHERE username LIKE ?";
         List<User> userList = new ArrayList<>();
 
         try (Connection con = ConnectionFactory.getConnection();
@@ -126,12 +119,10 @@ public class UserDao {
     }
 
 
-
-
     private User toUser(ResultSet rs) throws SQLException {
         return User.builder()
                 .userId(rs.getInt("user_id"))
-                .username(rs.getString("user_name"))
+                .username(rs.getString("username"))
                 .password(rs.getString("password"))
                 .age(rs.getInt("age"))
                 .createDt(rs.getTimestamp("create_dt").toLocalDateTime())
