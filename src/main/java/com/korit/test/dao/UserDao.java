@@ -11,7 +11,7 @@ public class UserDao {
     private UserDao() {}
 
     public static UserDao getInstance() {
-        if (instance == null) {
+        if(instance == null) {
             instance = new UserDao();
         }
         return instance;
@@ -28,7 +28,7 @@ public class UserDao {
             ps.setString(2, user.getPassword());
             ps.setInt(3, user.getAge());
 
-            int a = ps.executeUpdate();
+            int addLine = ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
                 if (rs.next()) {
@@ -36,22 +36,23 @@ public class UserDao {
                     user.setUserId(id);
                 }
             }
-            return a;
+            return addLine;
 
         } catch (SQLException e) {
             e.printStackTrace();
             return 0;
         }
+
     }
 
-    public User findByUsername(String username) {
-        String sql = "SELECT * FROM user_tb WHERE username = ?";
+    public User findByUserId(Integer userId) {
+        String sql = "SELECT * FROM user_tb WHERE user_id = ?";
 
         try (Connection con = ConnectionFactory.getConnection();
             PreparedStatement ps = con.prepareStatement(sql)
         ) {
 
-            ps.setString(1, username);
+            ps.setInt(1, userId);
 
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? toUser(rs) : null;
@@ -61,6 +62,7 @@ public class UserDao {
             e.printStackTrace();
             return null;
         }
+
     }
 
     public User toUser(ResultSet rs) throws SQLException {
@@ -72,4 +74,5 @@ public class UserDao {
                 .createDt(rs.getTimestamp("create_dt").toLocalDateTime())
                 .build();
     }
+
 }

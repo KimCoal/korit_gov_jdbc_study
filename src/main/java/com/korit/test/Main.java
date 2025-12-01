@@ -11,61 +11,68 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
+
             System.out.println("메뉴");
             System.out.println("1. 회원가입");
-            System.out.println("2. username조회");
-            System.out.println("q. 나가기");
+            System.out.println("2. user_id 단건 조회");
+            System.out.println("q. 종료");
 
-            System.out.println("메뉴 입력");
+            System.out.println("메뉴를 입력해 주세요");
             System.out.print(">>> ");
 
-            String inputMenu = scanner.nextLine();
+            String selectMenu = scanner.nextLine();
 
-            if ("q".equalsIgnoreCase(inputMenu)) {
+            if ("q".equalsIgnoreCase(selectMenu)) {
+                System.out.println("정상종료");
                 break;
-            } else if ("1".equalsIgnoreCase(inputMenu)) {
-                // 회원가입
+            } else if ("1".equalsIgnoreCase(selectMenu)) {
                 System.out.println("회원가입");
                 System.out.println("username");
+                System.out.print(">>> ");
                 String username = scanner.nextLine();
                 System.out.println("password");
+                System.out.print(">>> ");
                 String password = scanner.nextLine();
                 System.out.println("age");
-                Integer age = Integer.parseInt(scanner.nextLine());
+                int age = Integer.parseInt(scanner.nextLine());
 
-                User user = User.builder()
+                User newUser = User.builder()
                         .username(username)
                         .password(password)
                         .age(age)
                         .build();
 
-                int add = userDao.addUser(user);
+                // userDao에서 addUser 필요
 
-                if (add > 0) {
-                    System.out.println("추가된 행 갯수 : " + add);
-                    System.out.println("추가된 user : " + user);
+                int a = userDao.addUser(newUser);
+
+                if (a > 0) {
+                    System.out.println("추가된 행 갯수 : " + a);
+                    System.out.println("추가된 유저 : " + newUser);
                 } else {
                     System.out.println("추가 실패");
                 }
 
-            } else if ("2".equalsIgnoreCase(inputMenu)) {
-                // username 조회
-                System.out.println("username 조회");
-                System.out.println("username");
+
+            } else if ("2".equalsIgnoreCase(selectMenu)) {
+                System.out.println("user_id 단건조회");
+                System.out.println("user_id");
                 System.out.print(">>> ");
+                int userId = Integer.parseInt(scanner.nextLine());
 
-                String username = scanner.nextLine();
+                // userDao에서 findByUserId 필요
 
-                User foundUser = userDao.findByUsername(username);
+                User foundUser = userDao.findByUserId(userId);
 
                 if (foundUser != null) {
-                    System.out.println("조회 결과 : " + foundUser);
+                    System.out.println("검색 결과 : " + foundUser);
                 } else {
-                    System.out.println("해당 유저가 없습니다");
+                    System.out.println("조회 결과가 없습니다");
                 }
 
+
             } else {
-                System.out.println("메뉴를 다시 입력해 주세요");
+                System.out.println("메뉴를 잘못 입력하셨습니다.");
             }
         }
     }
